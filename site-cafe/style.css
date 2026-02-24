@@ -1,0 +1,193 @@
+/* =========================================
+   1. RESET E BASE
+========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ddd8d2;
+    font-family: "Imbue", serif;
+}
+
+/* =========================================
+   2. SIDEBAR (MENU LATERAL)
+========================================= */
+.sidebar {
+    width: 300px;
+    height: 100vh;
+    background-color: #6D4C41;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 60px;
+    z-index: 100;
+}
+
+.sidebar::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+}
+
+.sidebar h1 {
+    text-align: center;
+    font-size: 45px;
+    font-weight: 300;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 80px;
+    z-index: 1;
+}
+
+.sidebar nav {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+    z-index: 1;
+}
+
+.sidebar nav a {
+    font-size: 35px;
+    font-weight: 200;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.3s ease; /* Mantive apenas a opacidade suave no menu */
+}
+
+.sidebar nav a:hover {
+    opacity: 0.6;
+}
+
+/* =========================================
+   3. ÁREA DE CONTEÚDO E GRID
+========================================= */
+.content {
+    flex: 1;
+    margin-left: 300px; /* Compensa a sidebar fixa */
+    padding: 60px 20px;
+    background-color: #F5EDE3;
+    min-height: 100vh;
+}
+
+.content h2 {
+    font-size: 48px;
+    margin-bottom: 30px;
+    font-weight: 400;
+    color: #5c4033;
+}
+
+/* Cards Estáticos (Sem hover ou zoom) */
+.coffee-card {
+    border-radius: 12px;
+    overflow: hidden;
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    /* Removido transitions e transforms */
+}
+
+/* =========================================
+   4. MODAL (QUICKVIEW) ESTÁTICO
+========================================= */
+.modal-overlay {
+    display: none; /* Oculto por padrão */
+    position: fixed;
+    inset: 0; 
+    background: rgba(62, 47, 42, 0.8); /* Fundo escuro imediato */
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    /* Removido transitions e backdrop-filter animado */
+}
+
+/* Estado Ativo (Mostra imediatamente) */
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-content {
+    background: #f5f1eb;
+    width: 90%;
+    max-width: 900px;
+    border-radius: 16px;
+    padding: 40px;
+    position: relative;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    max-height: 90vh;
+    overflow-y: auto;
+    /* Removido opacity inicial, transforms e transitions */
+}
+
+/* Botão Fechar */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 45px;
+    color: #9b847a;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s; /* Mantive apenas a cor suave */
+}
+
+.close-btn:hover {
+    color: #5c4033;
+    /* Removido o giro e escala */
+}
+
+/* Estrutura Interna do Modal */
+.modal-body {
+    display: flex;
+    gap: 40px;
+}
+
+.modal-image-container {
+    flex: 1;
+    min-width: 300px;
+    /* Removido animações de cascata */
+}
+
+.modal-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Tipografia dentro do Modal (Sem animações de cascata) */
+.modal-info h2 { font-size: 42px; color: #5c4033; margin-bottom: 20px; font-weight: 500;}
+.modal-info h3 { font-size: 28px; color: #7a5c4f; margin-bottom: 10px; font-weight: 400;}
+.modal-info ul { font-size: 22px; color: #3e2f2a; padding-left: 25px; margin-bottom: 25px; line-height: 1.4;}
+.modal-info p  { font-size: 22px; color: #3e2f2a; line-height: 1.6;}
+
+/* Responsividade Modal */
+@media (max-width: 768px) {
+    .modal-body {
+        flex-direction: column;
+    }
+    .modal-image-container {
+        min-width: 100%;
+    }
+}
+
+/* Ensure large intro paragraph centers like the rest of the content */
+.content p.text-4xl {
+    max-width: 880px; /* match readable measure inside the main column */
+    margin-left: auto;
+    margin-right: auto;
+}
